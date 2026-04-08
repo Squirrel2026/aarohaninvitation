@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>आ𝐫𝐨𝐡𝐚𝐧 2026 — You're Invited</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C8972A;
+      --gold-light: #F0C96A;
+      --gold-pale: #FDF3DC;
+      --ivory: #FAF6EE;
+      --deep: #1A0F05;
+      --maroon: #6B1A1A;
+      --teal: #1A4A4A;
+      --text: #3A2510;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--deep);
+    }
+
+    /* ─── SCREEN 1: ENTRY GATE ─── */
+    #screen-entry {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      z-index: 10;
+      background: var(--deep);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 5rem 1rem 2rem;
+    }
+
+    .palace-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(26, 15, 5, 0.55) 0%, rgba(26, 15, 5, 0.3) 40%, rgba(26, 15, 5, 0.75) 100%),
+        url('https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1600&q=85') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    .palace-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(200, 151, 42, 0.08) 0%, transparent 70%);
+    }
+
+    .entry-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: fadeRise 1.4s ease forwards;
+      margin: auto;
+      max-width: 100%;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .entry-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      text-shadow: 0 0 40px rgba(200, 151, 42, 0.6), 0 2px 4px rgba(0, 0, 0, 0.8);
+      line-height: 1.1;
+      margin-bottom: 0.2em;
+    }
+
+    .entry-year {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      color: var(--gold);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .ornament {
+      display: block;
+      width: 240px;
+      max-width: 70vw;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+      margin: 1rem auto;
+      position: relative;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    .ornament::before { left: -1rem; }
+    .ornament::after { right: -1rem; }
+
+    .entry-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(250, 246, 238, 0.8);
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+
+    .name-form-wrap {
+      background: rgba(26, 15, 5, 0.7);
+      border: 1px solid rgba(200, 151, 42, 0.4);
+      border-radius: 4px;
+      padding: 2rem 3rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(200, 151, 42, 0.2);
+      max-width: 420px;
+      width: 90vw;
+      margin: 0 auto;
+    }
+
+    .name-label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .name-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      border-bottom: 1px solid rgba(200, 151, 42, 0.5);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      padding: 0.5rem 0;
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.05em;
+      transition: border-color 0.3s;
+    }
+
+    .name-input::placeholder { color: rgba(250, 246, 238, 0.25); }
+    .name-input:focus { border-bottom-color: var(--gold-light); }
+
+    .enter-btn {
+      margin-top: 2rem;
+      width: 100%;
+      background: linear-gradient(135deg, #C8972A, #F0C96A, #C8972A);
+      background-size: 200% 100%;
+      color: var(--deep);
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      border: none;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background-position 0.4s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(200, 151, 42, 0.4);
+    }
+
+    .enter-btn:hover {
+      background-position: 100% 0;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(200, 151, 42, 0.6);
+    }
+
+    .enter-btn:active { transform: translateY(0); }
+
+    /* ─── SCREEN 2: REVEAL ANIMATION ─── */
+    #screen-reveal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      z-index: 20;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 5rem 1rem 2rem;
+    }
+
+    .reveal-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(26, 15, 5, 0.6) 0%, rgba(26, 15, 5, 0.25) 50%, rgba(26, 15, 5, 0.7) 100%),
+        url('https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1600&q=85') center/cover no-repeat;
+    }
+
+    .reveal-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 55%, rgba(200, 151, 42, 0.12) 0%, transparent 70%);
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .reveal-card {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      max-width: 700px;
+      width: 92vw;
+      padding: 3.5rem 2.5rem;
+      background: rgba(26, 15, 5, 0.65);
+      border: 1px solid rgba(200, 151, 42, 0.35);
+      border-radius: 4px;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 0 80px rgba(200, 151, 42, 0.15),
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(200, 151, 42, 0.25);
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      margin: auto;
+    }
+
+    .reveal-card.animate-in {
+      animation: cardReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+    }
+
+    @keyframes cardReveal {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: rgba(200, 151, 42, 0.6);
+      border-style: solid;
+    }
+
+    .corner-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+    .corner-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+    .corner-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+    .corner-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+    .dear-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: rgba(250, 246, 238, 0.7);
+      letter-spacing: 0.05em;
+      min-height: 2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+
+    .dear-line.visible { opacity: 1; transition: opacity 0.5s; }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--gold-light);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .invite-headline {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.1rem, 3.5vw, 2rem);
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-shadow: 0 0 30px rgba(200, 151, 42, 0.5);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+    }
+
+    .invite-headline.visible { animation: shimmerIn 1s ease forwards; }
+
+    @keyframes shimmerIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .invite-event {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 7vw, 4.5rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-shadow:
+        0 0 60px rgba(200, 151, 42, 0.7),
+        0 0 120px rgba(200, 151, 42, 0.3),
+        0 3px 6px rgba(0, 0, 0, 0.8);
+      line-height: 1;
+      margin: 0.3rem 0;
+      opacity: 0;
+    }
+
+    .invite-event.visible { animation: eventReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes eventReveal {
+      from { opacity: 0; transform: scale(0.7); filter: blur(8px); }
+      to { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+
+    .invite-year-tag {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--gold-light);
+      letter-spacing: 0.5em;
+      opacity: 0;
+    }
+
+    .invite-year-tag.visible { animation: shimmerIn 0.8s ease 0.2s forwards; }
+
+    .divider-fancy {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.8rem auto;
+      max-width: 400px;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+
+    .divider-fancy.visible { opacity: 1; }
+
+    .divider-fancy::before,
+    .divider-fancy::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider-fancy::after { background: linear-gradient(90deg, var(--gold), transparent); }
+    .divider-fancy span { color: var(--gold-light); font-size: 1.1rem; }
+
+    .invite-details { opacity: 0; transition: opacity 0.8s 0.3s; }
+    .invite-details.visible { opacity: 1; }
+
+    .detail-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .detail-item { display: flex; flex-direction: column; align-items: center; }
+
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      color: var(--ivory);
+      letter-spacing: 0.03em;
+      font-weight: 400;
+    }
+
+    .invite-closing {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: rgba(250, 246, 238, 0.6);
+      margin-top: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.8s 0.5s;
+    }
+
+    .invite-closing.visible { opacity: 1; }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatSparkle linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-120vh) scale(0.3); opacity: 0; }
+    }
+
+    .udaipur-seal {
+      position: relative;
+      margin-top: 1rem;
+      z-index: 5;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1s 2s;
+      padding-bottom: 2rem;
+    }
+
+    .udaipur-seal.visible { opacity: 1; }
+
+    .seal-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(200, 151, 42, 0.6);
+      text-transform: uppercase;
+    }
+
+    /* ─── MUSIC BUTTON ─── */
+    #music-btn {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      z-index: 100;
+      background: rgba(26, 15, 5, 0.7);
+      border: 1px solid rgba(200, 151, 42, 0.4);
+      color: var(--gold);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+
+    #music-btn:hover {
+      background: rgba(200, 151, 42, 0.15);
+      border-color: var(--gold);
+    }
+
+    /* ─── LOADER ─── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--deep);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      transition: opacity 0.6s;
+    }
+
+    #loader.hidden { opacity: 0; pointer-events: none; }
+
+    .loader-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .loader-bar {
+      width: 160px;
+      height: 1px;
+      background: rgba(200, 151, 42, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      animation: sweep 1.2s ease-in-out infinite;
+    }
+
+    @keyframes sweep { to { left: 100%; } }
+
+    /* ─── COMPANY LOGO ─── */
+    .company-logo-container {
+      position: fixed;
+      top: 1.5rem;
+      left: 1.5rem;
+      z-index: 100;
+      background: #ffffff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+
+    .company-logo-container:hover { transform: scale(1.05); }
+
+    /* ─── MOBILE RESPONSIVENESS ─── */
+    @media (max-width: 768px) {
+      .company-logo-container {
+        top: 0.5rem;
+        left: 0.5rem;
+        transform: scale(0.65);
+        transform-origin: top left;
+      }
+      .company-logo-container:hover { transform: scale(0.7); }
+      #music-btn { top: 0.5rem; right: 0.5rem; width: 36px; height: 36px; }
+      #screen-entry, #screen-reveal { padding: 4rem 1rem 1rem; }
+      .reveal-card { padding: 2.5rem 1.5rem; }
+      .name-form-wrap { padding: 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .company-logo-container { transform: scale(0.55); }
+      .reveal-card { padding: 2rem 1rem; }
+      .name-form-wrap { padding: 1.5rem 1rem; }
+      .invite-details .detail-row { gap: 1rem; }
+      .invite-headline { font-size: clamp(1rem, 4vw, 1.2rem); }
+    }
+
+    @media (max-height: 600px) {
+      .company-logo-container { transform: scale(0.5); }
+      #screen-entry, #screen-reveal { padding-top: 3.5rem; }
+      .entry-tagline { margin-bottom: 1.5rem; }
+      .reveal-card { padding: 1.5rem; }
+    }
+
+    /* ─── ITINERARY & TIMELINE ─── */
+    .itinerary-section {
+      width: 100%;
+      max-width: 600px;
+      margin: 4rem auto 2rem;
+      position: relative;
+      z-index: 5;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s, transform 1s;
+      padding: 2.5rem;
+      background: rgba(26, 15, 5, 0.75);
+      border: 1px solid rgba(200, 151, 42, 0.35);
+      border-radius: 4px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 480px) { .itinerary-section { padding: 1.5rem; } }
+
+    .itinerary-section.visible { opacity: 1; transform: translateY(0); }
+
+    .itinerary-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      text-align: center;
+      color: var(--gold-light);
+      margin-bottom: 2.5rem;
+      text-shadow: 0 0 20px rgba(200, 151, 42, 0.4);
+    }
+
+    .day-header {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      border-bottom: 1px solid rgba(200, 151, 42, 0.4);
+      padding-bottom: 0.8rem;
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .timeline {
+      position: relative;
+      margin-left: 2rem;
+      padding-left: 1.5rem;
+      border-left: 1px solid rgba(200, 151, 42, 0.4);
+    }
+
+    .timeline-item { position: relative; margin-bottom: 1.5rem; }
+
+    .timeline-item::before {
+      content: '✦';
+      position: absolute;
+      left: -2.1rem;
+      top: 0;
+      color: var(--gold-light);
+      font-size: 1rem;
+      background: var(--deep);
+      border-radius: 50%;
+      padding: 0.1rem 0;
+      line-height: 1;
+    }
+
+    .time-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+      line-height: 1.4;
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.5rem);
+      color: var(--ivory);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .event-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(250, 246, 238, 0.7);
+    }
+
+    .itinerary-footer {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(200, 151, 42, 0.9);
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed rgba(200, 151, 42, 0.3);
+    }
+
+    .scroll-indicator {
+      text-align: center;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transition: opacity 1s 2.5s;
+    }
+
+    .scroll-indicator.visible { opacity: 1; animation: bounce 2s infinite; }
+
+    .scroll-arrow { color: var(--gold-light); font-size: 2rem; }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Company Logo with real image - only on entry/login screen -->
+  <div class="company-logo-container" id="companyLogo">
+    <img src="data:image/jpeg;base64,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OyeeCCc57FvWBnOBkphAR/twY99r0z1bHP3dT29xwCcASHifBSADkIgAAwBgLre1o5rqaPTUoqWU8E8cjozqOqe9vEAtBlIz+jnHgV3o6m32S/3KOpMVHFPBCaZrW4Em7vhwYBzIJHAceK2rA7kwO5cOke0stPSUVrqcUlVUzUlKyWgqYj1pbyBjJ4gjeyQQRwOcLPaNbRwVF0po2QxVDa6dxja0B24XAg+ziPetjwM5wM96+gADAGEBHeh2vbtq2hyOje1j47ZuPLSA7EDs4PbhbZq/PyQ0AZJqqf8A+VqzGBjGEXW9nEtGA1DSw1d+sjKiBs0QklcWvbluQzgSOXPvWHlttO65sojT/wB1+W3O6oDDONLvEY5bpPlknxW7kA8wmB3BcOmjXaigbd6qBlLG2FtZbixgiG6PnHE4GML5EyjhfW0cbYo6kXuKQsY0B4i6yPdPD6uceC3ogEEEDimB3IDRWW6li0oaxtI1tULkZGybnzgPpeM5543fLC6hpacmsp7neG0dca58nVtpGunJ6wmNzHY3j6u7gjkOCkTA7gvuB3IDRHigFzrLc2opKmGrNS6aWOLFVRFwcX7xAOW/VHI/RHELL6NqYpX1sEcdDKyAxhtXRRbkc2QeBHY5oAzgnmOXJbJgd3JAAOQAQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf/Z" alt="Squirrel - Preparation | Trust | Thriftiness" style="width:240px;height:auto;display:block;" />
+  </div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div style="font-family:'Cinzel Decorative',serif;font-size:1.6rem;color:var(--gold-light);letter-spacing:0.15em;text-shadow:0 0 20px rgba(200,151,42,0.5)">आ𝐫𝐨𝐡𝐚𝐧 2026</div>
+    <div class="loader-bar"></div>
+    <div class="loader-text">PREPARING YOUR INVITATION</div>
+  </div>
+
+  <!-- Music Button -->
+  <button id="music-btn" title="Toggle music" onclick="toggleMusic()">♪</button>
+
+  <!-- ═══ SCREEN 1: ENTRY ═══ -->
+  <div id="screen-entry">
+    <div class="palace-bg"></div>
+    <div class="entry-content">
+      <div class="entry-logo" style="margin-bottom: 0;">आ𝐫𝐨𝐡𝐚𝐧 2026</div>
+      <div style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--gold); font-style: italic; margin-top: 0.5rem; margin-bottom: 2.5rem; letter-spacing: 0.05em; text-transform: capitalize;">
+        Where Talent Meets Opportunity</div>
+      <div class="ornament"></div>
+      <div class="entry-tagline">A Royal Corporate Journey to the City of Lakes</div>
+
+      <div class="name-form-wrap">
+        <label class="name-label" for="nameInput">Your Name, Please</label>
+        <input class="name-input" type="text" id="nameInput" placeholder="Enter your full name" autocomplete="off"
+          onkeydown="if(event.key==='Enter') revealInvitation()" />
+        <button class="enter-btn" onclick="revealInvitation()">Open Your Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 2: REVEAL ═══ -->
+  <div id="screen-reveal">
+    <div class="reveal-bg"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="reveal-card" id="revealCard">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="dear-line" id="dearLine"><span id="typedText"></span><span class="cursor" id="typeCursor"></span></div>
+
+      <div class="invite-headline" id="inviteHeadline">You are cordially invited to</div>
+
+      <div class="invite-event" id="inviteEvent" style="font-size: clamp(2rem, 6vw, 3.5rem);">आ𝐫𝐨𝐡𝐚𝐧 2026</div>
+      <div class="invite-year-tag" id="inviteYear"
+        style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.5rem); font-style: italic; letter-spacing: 0.05em; text-transform: none; margin-top: 0.5rem; color: var(--gold-light);">
+        Where Talent Meets Opportunity</div>
+
+      <div class="divider-fancy" id="dividerFancy"><span>✦</span></div>
+
+      <div class="invite-details" id="inviteDetails">
+        <div class="detail-row">
+          <div class="detail-item">
+            <span class="detail-label">Destination</span>
+            <span class="detail-value">Udaipur, Rajasthan</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Experience</span>
+            <span class="detail-value">Heritage &amp; Royalty</span>
+          </div>
+        </div>
+        <div class="detail-row" style="margin-top:0.4rem;">
+          <div class="detail-item">
+            <span class="detail-label">The City of Lakes</span>
+            <span class="detail-value" style="font-style:italic;color:rgba(240,201,106,0.9)">Where palaces kiss the water</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="invite-closing" id="inviteClosing">
+        A celebration of roots, a journey of togetherness. We invite you to rise with us at Aarohan.<br>
+        <span style="color:var(--gold);font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;">— WITH WARM REGARDS, THE AROHAN CORE COMMITTEE</span>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+      <div class="scroll-arrow">↓</div>
+      <div style="font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:0.2em; color:var(--gold); margin-top:0.3rem;">THE ROYAL ITINERARY</div>
+    </div>
+
+    <!-- ITINERARY SECTION -->
+    <div class="itinerary-section" id="itinerarySection">
+      <div class="itinerary-title">आ𝐫𝐨𝐡𝐚𝐧 – LET’S GO!</div>
+
+      <!-- Day 1 -->
+      <div class="day-header">DAY 1 – The Kickoff Vibe &nbsp; ✦ &nbsp; 11th April '26</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time-badge">12:15 AM</div>
+          <div class="event-title">Midnight Escape</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">06:30 AM</div>
+          <div class="event-title">Sunrise Serenity</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">08:30 AM</div>
+          <div class="event-title">Power Breakfast</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">10:30 AM</div>
+          <div class="event-title">Comfort Check-in</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">11:00 AM</div>
+          <div class="event-title">Chill Zone</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">12:00 PM</div>
+          <div class="event-title">Feast Hour</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">01:30 PM</div>
+          <div class="event-title">The Grand Showcase</div>
+          <div class="event-note">☕️ Hi-tea served in between</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">07:30 PM</div>
+          <div class="event-title">Night Unplugged</div>
+          <div class="event-note">Cocktails • Beats • Dance • Vibes 💃🍻</div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-header" style="margin-top: 3.5rem;">DAY 2 – The Closing Chapter &nbsp; ✦ &nbsp; 12th April '26</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time-badge">08:00 AM</div>
+          <div class="event-title">Splash Bash</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">09:00 AM</div>
+          <div class="event-title">Morning Munch</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">10:30 AM</div>
+          <div class="event-title">Memory Lane Shoot 📸</div>
+          <div class="event-note">Suit up in your Squirrel Uniform &amp; strike your best pose!</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">11:00 AM</div>
+          <div class="event-title">Back to Base</div>
+        </div>
+      </div>
+
+      <div class="itinerary-footer">
+        * Tea, refreshment, and lunch break will be taken care of during travel.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ─── AUDIO ENGINE ───────────────────────────────────────────────
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicNodes = [];
+
+    function createAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    function playAmbientMusic() {
+      createAudioCtx();
+      if (musicPlaying) return;
+      musicPlaying = true;
+      document.getElementById('music-btn').textContent = '♫';
+
+      const notes = [293.66, 369.99, 440, 493.88, 587.33, 659.25];
+      const baseTime = audioCtx.currentTime;
+
+      function playNote(freq, start, dur, gain) {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, start);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.002, start + dur * 0.5);
+
+        filter.type = 'bandpass';
+        filter.frequency.value = freq * 2;
+        filter.Q.value = 3;
+
+        gainNode.gain.setValueAtTime(0, start);
+        gainNode.gain.linearRampToValueAtTime(gain, start + 0.3);
+        gainNode.gain.linearRampToValueAtTime(gain * 0.7, start + dur - 0.5);
+        gainNode.gain.linearRampToValueAtTime(0, start + dur);
+
+        osc.connect(filter); filter.connect(gainNode); gainNode.connect(audioCtx.destination);
+        osc.start(start); osc.stop(start + dur);
+        musicNodes.push(osc);
+        return gainNode;
+      }
+
+      function playDrone() {
+        if (!musicPlaying) return;
+        const t = audioCtx.currentTime;
+        playNote(146.83, t, 6, 0.04);
+        playNote(220, t, 6, 0.025);
+        playNote(293.66, t, 6, 0.03);
+        setTimeout(playDrone, 5500);
+      }
+
+      const melody = [
+        [440, 1.2], [493.88, 0.8], [587.33, 1.5], [523.25, 0.8],
+        [440, 1.2], [369.99, 1], [440, 2],
+        [493.88, 1], [587.33, 0.8], [659.25, 1.5], [587.33, 0.8],
+        [523.25, 1], [440, 1.2], [369.99, 2]
+      ];
+
+      function playMelody(offset) {
+        if (!musicPlaying) return;
+        let t = audioCtx.currentTime + offset;
+        let totalDur = 0;
+        melody.forEach(([freq, dur]) => {
+          playNote(freq, t, dur + 0.3, 0.07);
+          t += dur * 0.9;
+          totalDur += dur;
+        });
+        setTimeout(() => playMelody(0.1), totalDur * 900);
+      }
+
+      playDrone();
+      setTimeout(() => playMelody(0), 500);
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      musicNodes.forEach(n => { try { n.stop(audioCtx.currentTime + 0.3); } catch (e) { } });
+      musicNodes = [];
+      document.getElementById('music-btn').textContent = '♪';
+    }
+
+    function toggleMusic() {
+      if (musicPlaying) stopMusic();
+      else playAmbientMusic();
+    }
+
+    // ─── PARTICLES CANVAS ───────────────────────────────────────────
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let fireworks = [];
+    let animFrameId;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor(x, y, color, isFirework = false) {
+        this.x = x || Math.random() * canvas.width;
+        this.y = y || canvas.height + 10;
+        this.isFirework = isFirework;
+        this.color = color || `hsl(${40 + Math.random() * 20}, 90%, ${60 + Math.random() * 20}%)`;
+        if (isFirework) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2 + Math.random() * 5;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed;
+          this.life = 1;
+          this.decay = 0.015 + Math.random() * 0.025;
+          this.size = 2 + Math.random() * 3;
+        } else {
+          this.vx = (Math.random() - 0.5) * 0.6;
+          this.vy = -(0.4 + Math.random() * 0.8);
+          this.life = 0;
+          this.maxLife = 0.6 + Math.random() * 0.4;
+          this.decay = 0.004 + Math.random() * 0.003;
+          this.size = 1 + Math.random() * 3;
+          this.type = Math.random() > 0.5 ? 'circle' : 'star';
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotSpeed = (Math.random() - 0.5) * 0.05;
+        }
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.isFirework) {
+          this.vy += 0.08;
+          this.life -= this.decay;
+        } else {
+          this.life = Math.min(this.life + 0.03, this.maxLife);
+          if (this.y < -20) this.life = 0;
+          this.rotation += this.rotSpeed;
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.isFirework ? this.life : (this.life * 2 > 1 ? 2 - this.life * 2 : this.life * 2);
+        ctx.fillStyle = this.color;
+        ctx.strokeStyle = this.color;
+        ctx.translate(this.x, this.y);
+        if (!this.isFirework) ctx.rotate(this.rotation);
+
+        if (this.type === 'star' && !this.isFirework) {
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            ctx.lineTo(Math.cos((i * 2 * Math.PI) / 4) * this.size, Math.sin((i * 2 * Math.PI) / 4) * this.size);
+            ctx.lineTo(Math.cos(((i + 0.5) * 2 * Math.PI) / 4) * (this.size * 0.4), Math.sin(((i + 0.5) * 2 * Math.PI) / 4) * (this.size * 0.4));
+          }
+          ctx.closePath(); ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function launchFirework() {
+      const x = canvas.width * (0.2 + Math.random() * 0.6);
+      const y = canvas.height * (0.1 + Math.random() * 0.4);
+      const colors = [
+        `hsl(45, 95%, 65%)`, `hsl(35, 100%, 60%)`, `hsl(55, 90%, 70%)`,
+        `hsl(15, 80%, 65%)`, `hsl(0, 0%, 95%)`, `hsl(40, 100%, 75%)`
+      ];
+      const baseColor = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 60; i++) {
+        fireworks.push(new Particle(x, y, baseColor, true));
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (Math.random() < 0.3) particles.push(new Particle());
+      particles = particles.filter(p => { p.update(); p.draw(); return p.life > 0; });
+      fireworks = fireworks.filter(p => { p.update(); p.draw(); return p.life > 0; });
+      animFrameId = requestAnimationFrame(animateParticles);
+    }
+
+    // ─── TYPING ANIMATION ───────────────────────────────────────────
+    function typeText(element, cursor, text, speed, callback) {
+      let i = 0;
+      element.textContent = '';
+      cursor.style.display = 'inline-block';
+      function type() {
+        if (i < text.length) {
+          element.textContent += text[i++];
+          setTimeout(type, speed + Math.random() * 40);
+        } else {
+          setTimeout(() => {
+            cursor.style.display = 'none';
+            if (callback) callback();
+          }, 600);
+        }
+      }
+      type();
+    }
+
+    // ─── MAIN REVEAL FUNCTION ───────────────────────────────────────
+    function revealInvitation() {
+      const name = document.getElementById('nameInput').value.trim();
+      if (!name) {
+        document.getElementById('nameInput').focus();
+        document.getElementById('nameInput').style.borderBottomColor = '#C8972A';
+        document.getElementById('nameInput').placeholder = 'Please enter your name ✦';
+        setTimeout(() => {
+          document.getElementById('nameInput').style.borderBottomColor = 'rgba(200,151,42,0.5)';
+          document.getElementById('nameInput').placeholder = 'Enter your full name';
+        }, 2000);
+        return;
+      }
+
+      const entry = document.getElementById('screen-entry');
+      entry.style.opacity = '0';
+      entry.style.transform = 'scale(1.05)';
+      document.getElementById('companyLogo').style.opacity = '0';
+
+      setTimeout(() => {
+        entry.style.display = 'none';
+        document.getElementById('companyLogo').style.display = 'none';
+        const reveal = document.getElementById('screen-reveal');
+        reveal.style.display = 'flex';
+
+        animateParticles();
+        playAmbientMusic();
+
+        const fw = [0, 400, 800, 1400, 2000];
+        fw.forEach(delay => setTimeout(launchFirework, delay));
+        setInterval(launchFirework, 3000);
+
+        const card = document.getElementById('revealCard');
+        card.classList.add('animate-in');
+
+        setTimeout(() => {
+          const dearLine = document.getElementById('dearLine');
+          dearLine.classList.add('visible');
+          typeText(
+            document.getElementById('typedText'),
+            document.getElementById('typeCursor'),
+            `Dear ${name}…`,
+            80,
+            step2
+          );
+        }, 1200);
+
+        function step2() {
+          setTimeout(() => { document.getElementById('inviteHeadline').classList.add('visible'); }, 400);
+          setTimeout(() => { document.getElementById('inviteEvent').classList.add('visible'); launchFirework(); launchFirework(); }, 900);
+          setTimeout(() => { document.getElementById('inviteYear').classList.add('visible'); }, 1500);
+          setTimeout(() => { document.getElementById('dividerFancy').classList.add('visible'); }, 1900);
+          setTimeout(() => { document.getElementById('inviteDetails').classList.add('visible'); }, 2300);
+          setTimeout(() => {
+            document.getElementById('inviteClosing').classList.add('visible');
+            document.getElementById('scrollIndicator').classList.add('visible');
+            setTimeout(() => {
+              document.getElementById('itinerarySection').classList.add('visible');
+              // Auto-scroll slowly and steadily to the bottom
+              setTimeout(() => {
+                const reveal = document.getElementById('screen-reveal');
+                const start = reveal.scrollTop;
+                const end = reveal.scrollHeight - reveal.clientHeight;
+                const duration = 6000; // 6 seconds slow scroll
+                let startTime = null;
+
+                function slowScroll(timestamp) {
+                  if (!startTime) startTime = timestamp;
+                  const elapsed = timestamp - startTime;
+                  const progress = Math.min(elapsed / duration, 1);
+                  // ease-in-out for smooth feel
+                  const ease = progress < 0.5
+                    ? 2 * progress * progress
+                    : -1 + (4 - 2 * progress) * progress;
+                  reveal.scrollTop = start + (end - start) * ease;
+                  if (progress < 1) requestAnimationFrame(slowScroll);
+                }
+
+                requestAnimationFrame(slowScroll);
+              }, 800);
+            }, 600);
+          }, 3000);
+        }
+
+      }, 700);
+    }
+
+    // ─── LOADER ─────────────────────────────────────────────────────
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.classList.add('hidden');
+        setTimeout(() => loader.style.display = 'none', 700);
+      }, 1600);
+    });
+  </script>
+</body>
+</html>
